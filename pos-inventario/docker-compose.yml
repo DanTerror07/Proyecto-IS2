@@ -1,0 +1,15 @@
+services:
+  postgres-db:
+    image: postgres:15-alpine
+    container_name: pos_postgres_container
+    environment:
+      POSTGRES_USER: admin_pos
+      POSTGRES_PASSWORD: passwd_pos123
+      POSTGRES_DB: pos_inventario_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
